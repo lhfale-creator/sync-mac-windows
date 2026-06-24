@@ -1,0 +1,37 @@
+{
+  "_comment": "Fonte unica dos MCP locais. Forma por-SO (win/mac). Segredo NUNCA aqui: declarar so o NOME da env em secret_env. apply_env.py escreve a forma certa em ~/.claude.json -> projects[<home>].mcpServers.",
+  "servers": {
+    "context7": {
+      "win": { "type": "stdio", "command": "cmd", "args": ["/c", "npx", "-y", "@upstash/context7-mcp"], "env": {} },
+      "mac": { "type": "stdio", "command": "npx", "args": ["-y", "@upstash/context7-mcp"], "env": {} }
+    },
+    "playwright": {
+      "win": { "type": "stdio", "command": "cmd", "args": ["/c", "npx", "-y", "@playwright/mcp@latest"], "env": {} },
+      "mac": { "type": "stdio", "command": "npx", "args": ["-y", "@playwright/mcp@latest"], "env": {} }
+    },
+    "earthdeck": {
+      "win": { "type": "stdio", "command": "cmd", "args": ["/c", "npx", "-y", "earthdeck"], "env": {} },
+      "mac": { "type": "stdio", "command": "npx", "args": ["-y", "earthdeck"], "env": {} }
+    },
+    "open-meteo": {
+      "win": { "type": "stdio", "command": "cmd", "args": ["/c", "npx", "-y", "open-meteo-mcp"], "env": {} },
+      "mac": { "type": "stdio", "command": "npx", "args": ["-y", "open-meteo-mcp"], "env": {} }
+    },
+    "codex": {
+      "requires_cli": "codex",
+      "win": { "type": "stdio", "command": "cmd", "args": ["/c", "codex", "mcp-server"], "env": {} },
+      "mac": { "type": "stdio", "command": "codex", "args": ["mcp-server"], "env": {} }
+    },
+    "gemini": {
+      "requires_cli": "gemini",
+      "win": { "type": "stdio", "command": "cmd", "args": ["/c", "npx", "-y", "gemini-mcp-tool"], "env": {} },
+      "mac": { "type": "stdio", "command": "npx", "args": ["-y", "gemini-mcp-tool"], "env": {} }
+    },
+    "github": {
+      "requires_binary": "github-mcp-server",
+      "secret_env": ["GITHUB_PERSONAL_ACCESS_TOKEN"],
+      "win": { "type": "stdio", "command": "~\\.claude\\mcp-servers\\github-mcp-server.exe", "args": ["stdio"] },
+      "mac": { "type": "stdio", "command": "~/.claude/mcp-servers/github-mcp-server", "args": ["stdio"] }
+    }
+  }
+}

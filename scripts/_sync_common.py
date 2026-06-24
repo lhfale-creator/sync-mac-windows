@@ -46,6 +46,19 @@ SECRET_FILENAME_PATTERNS = [
 # Arvores sincronizaveis (relativas a CLAUDE).
 SYNC_TREES = ["skills", "agents", "commands"]
 
+# Diretorios de churn/VCS que NUNCA sincronizam, mesmo dentro de uma skill valida.
+# .git de uma skill-repo (ex: sync-mac-windows) traz objetos read-only de pack que
+# quebram a copia e poluem o repo canonico — sempre podar.
+PRUNE_DIRS = {".git", "node_modules", "__pycache__", ".venv", ".mypy_cache", ".pytest_cache"}
+
+
+def _walk_files(base: Path):
+    """Itera arquivos sob `base`, podando PRUNE_DIRS (sem descer neles)."""
+    for dirpath, dirnames, filenames in os.walk(base):
+        dirnames[:] = [d for d in dirnames if d not in PRUNE_DIRS]
+        for fn in filenames:
+            yield Path(dirpath) / fn
+
 
 def is_secret_filename(path_rel: str) -> bool:
     """True se o nome/caminho relativo e de um arquivo de segredo conhecido."""
@@ -121,12 +134,12 @@ def iter_syncable_files(root: Path, tree: str):
         # Pula arquivos soltos na raiz de skills/; so entra em subdiretorios.
         for child in root.iterdir():
             if child.is_dir():
-                for f in child.rglob("*"):
+                for f in _walk_files(child):
                     if f.is_file():
                         yield f
             # arquivos soltos (ex: zappfy-api-docs.yaml) sao ignorados
     else:
-        for f in root.rglob("*"):
+        for f in _walk_files(root):
             if f.is_file():
                 yield f
 

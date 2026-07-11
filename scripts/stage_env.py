@@ -119,7 +119,7 @@ def stamp_machine_state(repo: Path):
         "platform": platform.system(),
         "home": str(HOME),
         "staged_at_epoch": int(time.time()),
-        "staged_at_iso": __import__("datetime").datetime.utcnow().isoformat() + "Z",
+        "staged_at_iso": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
     }
     (repo / "MACHINE_STATE.json").write_text(
         json.dumps(ms, indent=2, ensure_ascii=False), encoding="utf-8")
